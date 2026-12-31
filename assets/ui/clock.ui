@@ -1,12 +1,12 @@
-# MealKit UI (hand-written): the day and time at the top of the screen (daynight module).
+# MealKit UI (hand-written): the day and time at the top right of the screen (daynight module).
 #   use clock modules/daynight/ui/clock.ui
 # View model: daynight::ClockVm (modules/daynight/view/DayNightView.h). Text: modules/daynight/strings.
 @format ui 1
 board clock 1920 1080
   frame clock
-    pos 860 32
+    pos 1688 32
     size 200 hug
-    constraints center top
+    constraints right top
     layout column
     align center
     gap 2

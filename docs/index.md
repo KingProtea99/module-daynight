@@ -14,7 +14,7 @@ tools\module.ps1 add -Project <your project> daynight
 
 ## Timed events
 
-Copy `modules/daynight/assets/schedule/town.schedule` to your project's `assets/schedule/` and edit it.
+Copy `modules/daynight/docs/examples/town.schedule` to your project's `assets/schedule/` and edit it.
 
 ```
 @format schedule 1
@@ -43,7 +43,7 @@ order
 
 | | Names |
 |---|---|
-| Events | `dawn`, `day`, `dusk`, `night`, `newDay`, `time` (`from` picks a name from the schedule). The value is the day number |
+| Events | `dawn`, `day`, `dusk`, `night`, `newDay`, `time` (`from` picks a name from the schedule). |
 | Actions | `set` (amount: the hour, 18.5 is 18:30; no events), `speed` (amount: a multiplier, 0 stops), `skipTo` (with a schedule name, or amount as the hour; the events on the way happen) |
 
 Waves that start at night:

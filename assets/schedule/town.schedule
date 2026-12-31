@@ -1,8 +1,0 @@
-# Example timed events: copy to your project's assets/schedule/ and edit.
-@format schedule 1
-
-at open_shop
-  time 08:30
-
-at close_shop
-  time 19:00

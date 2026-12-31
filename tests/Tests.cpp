@@ -84,7 +84,7 @@ static void composed(const std::string& moduleFolder) {
     const fs::path dir = fs::temp_directory_path() / "mealkit_daynight_tests";
     fs::remove_all(dir);
     fs::create_directories(dir / "assets/schedule");
-    fs::copy_file(fs::path(moduleFolder) / "assets/schedule/town.schedule", dir / "assets/schedule/town.schedule");
+    fs::copy_file(fs::path(moduleFolder) / "docs/examples/town.schedule", dir / "assets/schedule/town.schedule");
     const std::string before = mealkit::projectRoot();
     mealkit::setProjectRoot(dir.string());
 

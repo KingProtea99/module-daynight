@@ -70,26 +70,25 @@ bool read(Files& out, const std::vector<SourceFile>& files, FileNames& names, st
 namespace {
 
 // The events of the minutes just passed, in the order the clock reached them
-void report(Context& c, const DayNight& d, const Passed& passed) {
+void report(Context& c, const Passed& passed) {
     if (!passed.count) return;
     const Files& files = c.dataAs<Files>();
     const Tuning& t = c.tuningAs<Tuning>();
     const u32 parts[] = {t.dawnHour * 60, t.dayHour * 60, t.duskHour * 60, t.nightHour * 60};
     for (u32 i = 1; i <= passed.count; ++i) {
         const u32 minute = (passed.from + i) % kDayMinutes;
-        const f32 day = static_cast<f32>(d.clock.day);
-        if (minute == 0) c.emit(kNewDay, 0, kNoObject, day);
+        if (minute == 0) c.emit(kNewDay, 0);
         for (u32 p = 0; p < 4; ++p)
-            if (minute == parts[p]) c.emit(kDawn + p, 0, kNoObject, day);
+            if (minute == parts[p]) c.emit(kDawn + p, 0);
         for (u32 e = 0; e < files.names.size(); ++e)
-            if (minute == files.minutes[e]) c.emit(kTime, 0, kNoObject, day, files.names[e].c_str());
+            if (minute == files.minutes[e]) c.emit(kTime, 0, kNoObject, 1.0f, files.names[e].c_str());
     }
 }
 
 void attach(Context& c, DayNight& d, u32) { reset(d.clock, c.tuningAs<Tuning>()); }
 
 void stepAll(Context& c, Components<DayNight> all) {
-    all.forEach([&](DayNight& d, u32) { report(c, d, step(d.clock, c.tuningAs<Tuning>())); });
+    all.forEach([&](DayNight& d, u32) { report(c, step(d.clock, c.tuningAs<Tuning>())); });
 }
 
 // set: amount is the hour (18.5 is 18:30), without events. speed: amount is a multiplier (0 stops). skipTo: with a timed
@@ -116,7 +115,7 @@ bool act(Context& c, DayNight& d, u32, u32 action, f32 amount) {
             if (!(amount >= 0.0f && amount < 24.0f)) return false; // const-ok: hours of a day
             minute = static_cast<u32>(amount * 60.0f);
         }
-        report(c, d, skipTo(d.clock, t, minute));
+        report(c, skipTo(d.clock, t, minute));
         return true;
     }
     default: return false;
