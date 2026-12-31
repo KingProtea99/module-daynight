@@ -1,0 +1,15 @@
+# MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
+@format module 1
+name daynight
+version 0.1.0
+engine 0.9.74
+title Day and Night
+summary A game clock with dawn, dusk and timed events, and where the sun should be
+category world
+features Day length and start time as settings | Dawn, day, dusk and night events | Timed events written as text | Sun angle and daylight for the sky | Ready-made clock
+summary.ko 새벽, 황혼, 정해진 시각 이벤트가 있는 게임 시계와 해의 위치
+features.ko 하루 길이와 시작 시각 설정 | 새벽, 낮, 황혼, 밤 이벤트 | 글로 쓰는 시각 이벤트 | 하늘에 쓸 해 각도와 밝기 | 바로 쓰는 시계
+tags gameplay time clock schedule sun
+icon timer
+requires sim 0.1
+with waves objects

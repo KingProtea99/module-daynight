@@ -1,0 +1,3 @@
+# Day and night module text (Korean)
+@format strings 1
+daynight.day = 날짜
