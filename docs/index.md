@@ -2,9 +2,9 @@
 
 A game clock: a day takes as long as you set, dawn, dusk and your own times happen as events, and the module says where the sun should be.
 
-- Version 0.1.0, engine 0.9.74 or later, requires the `sim` engine module
+- Version 0.1.1, engine 0.9.74 or later, requires the `sim` engine module
 - State: `daynight::Clock`
-- Code: `sim/DayNight.h` (rules), `sim/DayNightSystem.cpp` (registered system), `view/DayNightView.h` (clock and sun)
+- Code: `sim/DayNight.h` (rules), `sim/DayNightSystem.cpp` (registered system), `view/DayNightView.h` (clock and sun), `editor/Demo.cpp` (demo in the editor)
 
 ## Adding
 
